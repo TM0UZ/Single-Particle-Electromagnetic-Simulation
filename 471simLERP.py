@@ -51,7 +51,6 @@ verbose = False
 tickspd = TICK_SPEED
 time = 0.00
 while (time < tickspd*NUM_DATA):
-    my_E.field_experience(my_Part)
     my_Part.process(tickspd)
     time += tickspd
 
@@ -86,10 +85,9 @@ while (True):
         case "next":
             oldtime = time
             while (time < (oldtime + tickspd*NUM_DATA)):
-                my_E.field_experience(my_Part)
                 my_Part.process(tickspd, verbose)
                 time += tickspd
-            print("10 ticks advanced (" + str(tickspd*1e9) + "  nanoseconds each). time = " + str(time))
+            print(str(NUM_DATA) + " ticks advanced (" + str(tickspd*1e9) + "  nanoseconds each). time = " + str(time))
         case "v":
             verbose = True
         case "tick":
