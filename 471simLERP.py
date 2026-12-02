@@ -13,11 +13,21 @@ NUM_DATA = 50
 # ---------------------      my program VVV         --------------------------- #
 
 # print("Arguments:", sys.argv[0:])
+
+
 print("enter E field, B field, and particle details\n")
+
 Efield = input("E field format: [E_x,E_y,E_z], OR 0\n")
 Bfield = input("B field format: [B_x,B_y,B_z], OR 0\n") 
 Pdeets = input("Particle details: [q, m] OR 0 (defaults to electron)\n")
 Vdeets = input("Particle Velocity: [v_x, v_y, v_z] OR 0 \n")
+
+# if len(sys.argv) > 1:
+#     with open(str(sys.argv[1]), "r", encoding="utf-8") as file:
+#         Efield = file.readline()
+#         Bfield = file.readline()
+#         Pdeets = file.readline()
+#         Vdeets = file.readline()
 
 if Efield == "0":
     Efield = "[0,0,0]"
@@ -51,6 +61,7 @@ verbose = False
 tickspd = TICK_SPEED
 time = 0.00
 while (time < tickspd*NUM_DATA):
+    my_E.lorentz_force(my_Part)
     my_Part.process(tickspd)
     time += tickspd
 
@@ -85,6 +96,7 @@ while (True):
         case "next":
             oldtime = time
             while (time < (oldtime + tickspd*NUM_DATA)):
+                my_E.lorentz_force(my_Part)
                 my_Part.process(tickspd, verbose)
                 time += tickspd
             print(str(NUM_DATA) + " ticks advanced (" + str(tickspd*1e9) + "  nanoseconds each). time = " + str(time))
